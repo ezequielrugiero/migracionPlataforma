@@ -1,9 +1,24 @@
-import example.pepita
+import example.*
 
-describe "group of tests for pepita" {
+describe "Casos de prueba de etapa1" {
+  test "Al inicio, Objetos1 tiene un nivel de presencialidad de 100 por lo tanto su reputación es 20" {
+    assert.equals(20, objecto1.puntajeDeReputacion())
+  }
 
-  test "pepita has initial energy" {
-    assert.equals(100, pepita.energy())
+  test "Si dicta una clase exitosamente usando Teletuvix, su nivel de presencialidad pasa a ser 240, y su reputación es 34" {
+    objecto1.dioClaseExitosa(teletuvix)
+    assert.equals(34, objecto1.puntajeDeReputacion())
+  }
+
+  test "Si luego además falla una clase con 40 estudiantes afectados, su nivel de presencialidad pasa a ser 230, y su reputación es 33" {
+    objecto1.dioClaseExitosa(teletuvix)
+    objecto1.dioClaseFallida(40)
+    assert.equals(33, objecto1.puntajeDeReputacion())
+  }
+
+  test "objeto es copada" {
+    assert.that(objecto1.esCopada())
   }
 
 }
+
